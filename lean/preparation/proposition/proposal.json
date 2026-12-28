@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "is there some distance d* beyond which",
+      "id": "cutoff",
+      "lean_fragment": "∀ D : ℕ, ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (u v : Fin n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "We suspect that there is not.",
+      "id": "direction",
+      "lean_fragment": "G.IsTree ∧ u ≠ v ∧ D < G.dist u v ∧ treePeakAtPair G u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "in a tree",
+      "id": "tree",
+      "lean_fragment": "G.IsTree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Laplacian",
+      "id": "laplacian",
+      "lean_fragment": "treePeakResolution (G.lapMatrix ℝ) S P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Laplacian peak state transfer",
+      "id": "projectors",
+      "lean_fragment": "(∑ θ ∈ S, P θ) = 1 ∧\n  (∀ θ ∈ S, P θ ≠ 0 ∧ (P θ).IsSymm ∧ P θ * P θ = P θ ∧\n    L * P θ = θ • P θ) ∧\n  ∀ θ ∈ S, ∀ φ ∈ S, θ ≠ φ → P θ * P φ = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "peak state transfer",
+      "id": "time",
+      "lean_fragment": "∃ (S : Finset ℝ) (P : ℝ → TreePeakMatrix n) (t : ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "peak state transfer",
+      "id": "attainment",
+      "lean_fragment": "‖∑ θ ∈ S, Complex.exp (Complex.I * (t : ℂ) * (θ : ℂ)) * (P θ u v : ℂ)‖ =\n      ∑ θ ∈ S, |P θ u v|",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4f959cb788d075f0b443890047ad8e250e4c27f0",
+  "reading": {
+    "en": {
+      "contribution": "The statement measures the actual transfer pair and represents each whole eigenspace by one projector. It keeps the tree size and transfer time free to grow.",
+      "credit": "Osborne and Houck pose the cutoff question in their conclusion. The definition of peak transfer comes from Coutinho, Guo and Schmeits.",
+      "motivation": "How far can an excitation go in a tree if the transfer amplitude must reach the spectral bound for the chosen vertices?",
+      "statement": "Is the distance of Laplacian peak state transfer in finite trees unbounded? More precisely, for every integer $D\\ge 0$, does some finite simple unweighted tree $T$ have distinct vertices $u,v$ with $\\operatorname{dist}_T(u,v)>D$ and a real time $t$ at which $|(e^{itL})_{uv}|=\\sum_{\\theta\\in\\operatorname{spec}(L)} |(E_\\theta)_{uv}|$?",
+      "title": "Unbounded distances for Laplacian peak state transfer in trees"
+    },
+    "zh": {
+      "contribution": "表述直接测量传输顶点对的距离，每个特征空间只用一个完整投影表示。树的大小和传输时间都可以随距离改变。",
+      "credit": "Osborne 和 Houck 在结论中提出了距离上限问题。峰值传输的定义来自 Coutinho、Guo 和 Schmeits。",
+      "motivation": "若要求传输振幅达到所选顶点对的谱上界，激发在树中能传多远？",
+      "statement": "有限树上的拉普拉斯峰值态传输距离是否无界？具体地，对每个整数 $D\\ge 0$，是否存在有限无权简单树 $T$、两个不同的顶点 $u,v$ 和实数时刻 $t$，使 $\\operatorname{dist}_T(u,v)>D$ 且 $|(e^{itL})_{uv}|=\\sum_{\\theta\\in\\operatorname{spec}(L)} |(E_\\theta)_{uv}|$？",
+      "title": "树上拉普拉斯峰值态传输的距离能否无界"
+    }
+  },
+  "repository": "lean4human/L4H-20261228-013252-E02F-UnboundedDistancesForLaplacianPeakStateTransferInTrees",
+  "review_scope": {
+    "boundary_cases": "A singleton has no distinct pair, and a disconnected graph cannot witness the claim. Zero eigenvalues remain in the resolution. Arbitrarily large stars fail for cutoffs of at least two. Increasing the diameter without increasing the distance of a transferring pair also fails.",
+    "correspondence": {
+      "conclusion": "On each eigenspace the evolution is multiplication by the complex exponential of imaginary unit times time times eigenvalue. Summing the contributions gives exactly the requested matrix entry. Its complex norm is compared to the sum of the absolute real entries of the projectors. The target asks for actual equality at a single time for the selected pair.",
+      "correspondence": "For any source example label the vertices, take its distinct spectral values and their orthogonal projectors and keep its transfer time. Conversely the projector conditions force the canonical resolution, so a formal witness realizes the source dynamics. A negative time can be replaced by its absolute value by conjugation. Time zero has zero off-diagonal amplitude while the constant eigenvector of a connected graph contributes a positive term to the bound.",
+      "definitions": "The vertex type is a finite initial segment, allowing all finite trees by relabeling. SimpleGraph.IsTree requires connectivity and acyclicity. Edges are undirected, without loops, weights or multiplicities. Graph distance is shortest path length. The combinatorial Laplacian is the degree diagonal minus the adjacency matrix. Each real symmetric idempotent is an orthogonal projector. Distinct labels give orthogonal projectors, all are nonzero, and their sum is the identity.",
+      "hypotheses": "The Laplacian acts by the corresponding real label on every projector range. Each label is therefore an eigenvalue. Every eigenvector decomposes into its orthogonal projected components. Applying the Laplacian to the decomposition and comparing it to the eigenvalue times that vector shows that only the matching component can survive. Thus the labels exhaust the spectrum and each projector covers the whole eigenspace, even for a repeated eigenvalue. Conversely every real symmetric Laplacian admits this resolution.",
+      "reviewer": "site-review-mKc30-2k0EEgFBDhbhGmWlFUBLC2ICCRAlNooCVkeik",
+      "scope": "The chosen question is absence of a universal cutoff. It does not require occurrence at each exact distance. It does not bound the number of edges, demand a fixed minimum amplitude, or restrict the shape or diameter. The other questions in Section 5 are separate.",
+      "source_statement": "The selected question asks if one fixed distance rules out transfer beyond it in every tree. The target is the negation of that cutoff, following the immediately stated expectation. The two possible verdicts settle the printed yes or no question with opposite polarities. Since distances are integers, a real cutoff and an integral cutoff are equivalent by rounding up."
+    },
+    "dependencies": "Mathlib supplies finite graphs, tree and distance predicates, the combinatorial Laplacian, real matrices, finite sums and the complex exponential. The projector conditions and peak equality are explicit. No spectral classification or existence theorem is assumed as an extra hypothesis.",
+    "domains": "The cutoff and vertex count are natural numbers. The time, eigenvalues and projector entries are real. The transition amplitude is complex. The tree and pair may change for each cutoff.",
+    "nonvacuity": "On the two-vertex tree the projections onto the constant and alternating vectors have off-diagonal entries one half and minus one half. Their eigenvalues are zero and two. At half pi the contributions have the same sign and the bound one is attained. Proposition 3.12 gives an example at distance three. The universal quantifier rules out using either fixed example alone.",
+    "preparer": "site-publication-4f959cb788d075f0b443890047ad8e250e4c27f0",
+    "reviewer": "site-review-mKc30-2k0EEgFBDhbhGmWlFUBLC2ICCRAlNooCVkeik",
+    "source_sha256": "f78ae4a7c18ba729ed14a5ed0fe501975f660186dda25e1084660a28b26caa3d",
+    "target_digest": "675c8881635297f708faecddee433c8069294c670f1c2386502b72a613964b49"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrew Osborne",
+      "Andrew A. Houck"
+    ],
+    "locator": "Section 5, page 22, third paragraph, distance cutoff question and the authors’ suspected answer",
+    "path": "README.md",
+    "prior_credit": "Coutinho, Guo and Schmeits posed the non-star question. Shimizu studied restrictions from the parity and divisibility of the vertex count. Osborne and Houck proved the small-diameter classification, exhibited a pair at distance three and bounded the necessary tree order from below.",
+    "revision": "4f959cb788d075f0b443890047ad8e250e4c27f0",
+    "sha256": "f78ae4a7c18ba729ed14a5ed0fe501975f660186dda25e1084660a28b26caa3d"
+  },
+  "source_digest": "f78ae4a7c18ba729ed14a5ed0fe501975f660186dda25e1084660a28b26caa3d",
+  "sources": {
+    "README.md": {
+      "sha256": "f78ae4a7c18ba729ed14a5ed0fe501975f660186dda25e1084660a28b26caa3d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Metric\nimport Mathlib.Combinatorics.SimpleGraph.LapMatrix\nimport Mathlib.Analysis.Complex.Exponential\n\nabbrev TreePeakMatrix (n : ℕ) := Matrix (Fin n) (Fin n) ℝ\n\ndef treePeakResolution {n : ℕ} (L : TreePeakMatrix n)\n    (S : Finset ℝ) (P : ℝ → TreePeakMatrix n) : Prop :=\n  (∑ θ ∈ S, P θ) = 1 ∧\n  (∀ θ ∈ S, P θ ≠ 0 ∧ (P θ).IsSymm ∧ P θ * P θ = P θ ∧\n    L * P θ = θ • P θ) ∧\n  ∀ θ ∈ S, ∀ φ ∈ S, θ ≠ φ → P θ * P φ = 0\n\ndef treePeakAtPair {n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n) : Prop := by\n  classical\n  exact ∃ (S : Finset ℝ) (P : ℝ → TreePeakMatrix n) (t : ℝ),\n    treePeakResolution (G.lapMatrix ℝ) S P ∧\n    ‖∑ θ ∈ S, Complex.exp (Complex.I * (t : ℂ) * (θ : ℂ)) * (P θ u v : ℂ)‖ =\n      ∑ θ ∈ S, |P θ u v|\n\ndef wishpool_target_prop : Prop :=\n  ∀ D : ℕ, ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (u v : Fin n),\n    G.IsTree ∧ u ≠ v ∧ D < G.dist u v ∧ treePeakAtPair G u v\n",
+    "state": "preparing",
+    "target_digest": "675c8881635297f708faecddee433c8069294c670f1c2386502b72a613964b49"
+  },
+  "target_id": "proposition"
+}

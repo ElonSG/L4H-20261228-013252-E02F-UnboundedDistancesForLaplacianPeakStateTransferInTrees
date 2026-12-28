@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "675c8881635297f708faecddee433c8069294c670f1c2386502b72a613964b49",
-      "source": {
-        "revision": "4f959cb788d075f0b443890047ad8e250e4c27f0",
-        "path": "README.md",
-        "sha256": "f78ae4a7c18ba729ed14a5ed0fe501975f660186dda25e1084660a28b26caa3d",
-        "authors": [
-          "Andrew Osborne",
-          "Andrew A. Houck"
-        ],
-        "locator": "Section 5, page 22, third paragraph, distance cutoff question and the authors’ suspected answer",
-        "prior_credit": "Coutinho, Guo and Schmeits posed the non-star question. Shimizu studied restrictions from the parity and divisibility of the vertex count. Osborne and Houck proved the small-diameter classification, exhibited a pair at distance three and bounded the necessary tree order from below."
-      },
       "reading": {
         "en": {
           "statement": "Is the distance of Laplacian peak state transfer in finite trees unbounded? More precisely, for every integer $D\\ge 0$, does some finite simple unweighted tree $T$ have distinct vertices $u,v$ with $\\operatorname{dist}_T(u,v)>D$ and a real time $t$ at which $|(e^{itL})_{uv}|=\\sum_{\\theta\\in\\operatorname{spec}(L)} |(E_\\theta)_{uv}|$?",
@@ -36,7 +23,44 @@
           "title": "树上拉普拉斯峰值态传输的距离能否无界",
           "value": "即使不限制树的规模，单个激发能否传到任意远处，并精确达到谱投影允许的最大振幅？"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A singleton has no distinct pair, and a disconnected graph cannot witness the claim. Zero eigenvalues remain in the resolution. Arbitrarily large stars fail for cutoffs of at least two. Increasing the diameter without increasing the distance of a transferring pair also fails.",
+        "correspondence": {
+          "conclusion": "On each eigenspace the evolution is multiplication by the complex exponential of imaginary unit times time times eigenvalue. Summing the contributions gives exactly the requested matrix entry. Its complex norm is compared to the sum of the absolute real entries of the projectors. The target asks for actual equality at a single time for the selected pair.",
+          "correspondence": "For any source example label the vertices, take its distinct spectral values and their orthogonal projectors and keep its transfer time. Conversely the projector conditions force the canonical resolution, so a formal witness realizes the source dynamics. A negative time can be replaced by its absolute value by conjugation. Time zero has zero off-diagonal amplitude while the constant eigenvector of a connected graph contributes a positive term to the bound.",
+          "definitions": "The vertex type is a finite initial segment, allowing all finite trees by relabeling. SimpleGraph.IsTree requires connectivity and acyclicity. Edges are undirected, without loops, weights or multiplicities. Graph distance is shortest path length. The combinatorial Laplacian is the degree diagonal minus the adjacency matrix. Each real symmetric idempotent is an orthogonal projector. Distinct labels give orthogonal projectors, all are nonzero, and their sum is the identity.",
+          "hypotheses": "The Laplacian acts by the corresponding real label on every projector range. Each label is therefore an eigenvalue. Every eigenvector decomposes into its orthogonal projected components. Applying the Laplacian to the decomposition and comparing it to the eigenvalue times that vector shows that only the matching component can survive. Thus the labels exhaust the spectrum and each projector covers the whole eigenspace, even for a repeated eigenvalue. Conversely every real symmetric Laplacian admits this resolution.",
+          "reviewer": "site-review-mKc30-2k0EEgFBDhbhGmWlFUBLC2ICCRAlNooCVkeik",
+          "scope": "The chosen question is absence of a universal cutoff. It does not require occurrence at each exact distance. It does not bound the number of edges, demand a fixed minimum amplitude, or restrict the shape or diameter. The other questions in Section 5 are separate.",
+          "source_statement": "The selected question asks if one fixed distance rules out transfer beyond it in every tree. The target is the negation of that cutoff, following the immediately stated expectation. The two possible verdicts settle the printed yes or no question with opposite polarities. Since distances are integers, a real cutoff and an integral cutoff are equivalent by rounding up."
+        },
+        "dependencies": "Mathlib supplies finite graphs, tree and distance predicates, the combinatorial Laplacian, real matrices, finite sums and the complex exponential. The projector conditions and peak equality are explicit. No spectral classification or existence theorem is assumed as an extra hypothesis.",
+        "domains": "The cutoff and vertex count are natural numbers. The time, eigenvalues and projector entries are real. The transition amplitude is complex. The tree and pair may change for each cutoff.",
+        "evidence": {
+          "audit_sha256": "7fb289fae5cfa7424c860fc19a32cc9821d7ca8dbd043cb2f5f33e8042ceb002",
+          "owner_pull_request": 1,
+          "proposal_sha256": "88ca80d2d49e0b196d64eb1a11aaf4fb02af23e8d9ee6acaeb7c6ae37f328f6d"
+        },
+        "nonvacuity": "On the two-vertex tree the projections onto the constant and alternating vectors have off-diagonal entries one half and minus one half. Their eigenvalues are zero and two. At half pi the contributions have the same sign and the bound one is attained. Proposition 3.12 gives an example at distance three. The universal quantifier rules out using either fixed example alone.",
+        "preparer": "site-publication-4f959cb788d075f0b443890047ad8e250e4c27f0",
+        "reviewer": "site-review-mKc30-2k0EEgFBDhbhGmWlFUBLC2ICCRAlNooCVkeik",
+        "source_sha256": "f78ae4a7c18ba729ed14a5ed0fe501975f660186dda25e1084660a28b26caa3d",
+        "target_digest": "675c8881635297f708faecddee433c8069294c670f1c2386502b72a613964b49"
+      },
+      "source": {
+        "authors": [
+          "Andrew Osborne",
+          "Andrew A. Houck"
+        ],
+        "locator": "Section 5, page 22, third paragraph, distance cutoff question and the authors’ suspected answer",
+        "path": "README.md",
+        "prior_credit": "Coutinho, Guo and Schmeits posed the non-star question. Shimizu studied restrictions from the parity and divisibility of the vertex count. Osborne and Houck proved the small-diameter classification, exhibited a pair at distance three and bounded the necessary tree order from below.",
+        "revision": "4f959cb788d075f0b443890047ad8e250e4c27f0",
+        "sha256": "f78ae4a7c18ba729ed14a5ed0fe501975f660186dda25e1084660a28b26caa3d"
+      },
+      "state": "ready",
+      "target_digest": "675c8881635297f708faecddee433c8069294c670f1c2386502b72a613964b49"
     }
   }
 }
