@@ -9,5 +9,34 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261228-013252-E02F-UnboundedDistancesForLaplacianPeakStateTransferInTrees",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "675c8881635297f708faecddee433c8069294c670f1c2386502b72a613964b49",
+      "source": {
+        "revision": "4f959cb788d075f0b443890047ad8e250e4c27f0",
+        "path": "README.md",
+        "sha256": "f78ae4a7c18ba729ed14a5ed0fe501975f660186dda25e1084660a28b26caa3d",
+        "authors": [
+          "Andrew Osborne",
+          "Andrew A. Houck"
+        ],
+        "locator": "Section 5, page 22, third paragraph, distance cutoff question and the authors’ suspected answer",
+        "prior_credit": "Coutinho, Guo and Schmeits posed the non-star question. Shimizu studied restrictions from the parity and divisibility of the vertex count. Osborne and Houck proved the small-diameter classification, exhibited a pair at distance three and bounded the necessary tree order from below."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is the distance of Laplacian peak state transfer in finite trees unbounded? More precisely, for every integer $D\\ge 0$, does some finite simple unweighted tree $T$ have distinct vertices $u,v$ with $\\operatorname{dist}_T(u,v)>D$ and a real time $t$ at which $|(e^{itL})_{uv}|=\\sum_{\\theta\\in\\operatorname{spec}(L)} |(E_\\theta)_{uv}|$?",
+          "title": "Unbounded distances for Laplacian peak state transfer in trees",
+          "value": "This tests whether even a tree of unrestricted size can carry a single excitation to arbitrarily large distances at the largest amplitude permitted by its spectral projectors."
+        },
+        "zh": {
+          "statement": "有限树上的拉普拉斯峰值态传输距离是否无界？具体地，对每个整数 $D\\ge 0$，是否存在有限无权简单树 $T$、两个不同的顶点 $u,v$ 和实数时刻 $t$，使 $\\operatorname{dist}_T(u,v)>D$ 且 $|(e^{itL})_{uv}|=\\sum_{\\theta\\in\\operatorname{spec}(L)} |(E_\\theta)_{uv}|$？",
+          "title": "树上拉普拉斯峰值态传输的距离能否无界",
+          "value": "即使不限制树的规模，单个激发能否传到任意远处，并精确达到谱投影允许的最大振幅？"
+        }
+      }
+    }
+  }
 }
