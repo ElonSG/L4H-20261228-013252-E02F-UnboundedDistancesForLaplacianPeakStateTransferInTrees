@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "D=0 requires a distinct connected pair with positive distance. Empty Fin 0 cannot supply u or v, and Fin 1 cannot supply distinct vertices. Fixed examples at distances one, two or three fail once the cutoff reaches their distance.",
+      "clause": "cutoff",
+      "conclusion": "For each D there must be an actual transferring pair with D<dist(u,v). Requiring arbitrarily large diameter without placing the transfer pair at large distance would be weaker, and is not what this target says.",
+      "definitions": "The outer distance is SimpleGraph.dist on Fin n, an ordinary natural shortest-walk length for reachable vertices. Each witness graph is finite by its vertex type, and the explicit tree hypothesis ensures reachability of every chosen pair.",
+      "dependencies": "The reading depends on the source p. 22 cutoff question and Mathlib's graph metric definition. No construction at every distance, large-order existence theorem or asymptotic bound is built into the logical assumptions.",
+      "hypotheses": "No common size, degree, shape or time bound is assumed. The only graph restrictions are those later stated in the conjunction: a finite simple tree, distinct vertices and distance exceeding the chosen cutoff.",
+      "nonvacuity": "A single star family may have arbitrarily many vertices but diameter at most two, so it cannot witness all cutoffs. Likewise a fixed distance-three transfer cannot satisfy D=3. The quantified transfer distance must actually grow.",
+      "quantifiers": "Every natural cutoff D is quantified first. Only after D is chosen may the finite vertex count, graph, transferring pair, spectral resolution and real time vary. This is the uniform no-cutoff claim in the source, not an unbounded-order assertion for a fixed pair distance.",
+      "scope_and_credit": "Osborne and Houck explicitly ask whether some universal distance d-star rules out transfer in every tree. This clause isolates that selected question and does not incorporate their adjacent amplitude-cost or perfect-transfer questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If all transferring pairs in all finite trees had distance at most K, the instance D=K would fail. Conversely if the target failed at D, no transferring pair could exceed D. Thus the strict inequality gives the correct cutoff polarity at the endpoint.",
+      "clause": "direction",
+      "conclusion": "The selected positive direction is forall D, exists a tree transfer pair at distance greater than D. It does not require every exact integer distance to occur, a uniform lower peak amplitude, or a particular efficiency in graph size.",
+      "definitions": "The target formalizes the suspected answer that there is no cutoff, rather than the literal affirmative existence of a cutoff. Both polarities decide the printed yes-or-no problem, and the manuscript explicitly asks the unboundedness version.",
+      "dependencies": "Classical negation of the displayed quantifiers gives an integral cutoff. Since all finite-tree distances are integers, any real-valued universal cutoff can be rounded up to an integer without changing the existence-versus-nonexistence question.",
+      "hypotheses": "No assumption of unbounded distances or already existing transfer family is made. The source's phrase 'We suspect that there is not' determines which answer is selected as the positive Lean proposition.",
+      "nonvacuity": "The direction can be refuted by a universal upper bound even if many individual examples exist. It can be proved only with distances escaping every fixed natural bound; changing only graph order or repeating a small-distance example cannot establish it.",
+      "quantifiers": "The conjunction lies inside the existential graph-and-pair witnesses for each cutoff. A proof of the positive target establishes unbounded transfer distances; a proof of its negation establishes a universal natural bound on all such distances.",
+      "scope_and_credit": "The authors' p. 22 expectation supplies the selected polarity, while their text remains an open question in the fixed edition. This audit supports that formal correspondence and does not claim the expectation itself has been proved or remains globally unsolved.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Mathlib assigns dist=0 when vertices are unreachable, but IsTree makes all pairs reachable. Even without that hypothesis an unreachable pair could not satisfy the strict natural inequality D<0. A singleton tree is excluded by u!=v, and a zero-vertex graph cannot supply a pair.",
+      "clause": "tree",
+      "conclusion": "The graph witnessing peak transfer must itself be a tree. The distance is the number of edges on its unique connecting path, and the transferring pair is the pair whose distance exceeds D.",
+      "definitions": "The pinned Mathlib IsTree structure extends Connected and requires IsAcyclic. SimpleGraph has undirected loop-free adjacency and supplies no edge weights or parallel-edge multiplicities. This is the finite unweighted tree in the source.",
+      "dependencies": "The source calls for trees, and the local Acyclic.lean definition confirms the same connected-plus-acyclic meaning. Metric.lean confirms the reachable shortest-walk interpretation and documents the unreachable zero convention.",
+      "hypotheses": "Connectivity and acyclicity are both mandatory. Forests with disconnected components and general chains with cycles or multiple vertices in a quotient layer cannot be substituted merely because they have large diameter or useful transfer.",
+      "nonvacuity": "The two-vertex edge is a legal base tree with Laplacian peak transfer at distance one. The target permits it for D=0 but requires other distances for larger D. Cycles and disconnected unions cannot manufacture witnesses under IsTree.",
+      "quantifiers": "The graph is a SimpleGraph on Fin n for an existential natural n, so every finite simple graph is available up to relabeling. The two vertices belong to that very graph and are explicitly distinct.",
+      "scope_and_credit": "The selected question concerns trees specifically. The source's arbitrary-distance families for more general graphs do not answer it merely by having many vertices or an ordered-chain description. This clause retains the authors' graph-class restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a connected graph with at least two vertices the constant vector is the zero eigenvector and the zero eigenspace is one-dimensional. This zero mode is not discarded. On the two-vertex tree the eigenvalues are zero and two, matching the source time convention.",
+      "clause": "laplacian",
+      "conclusion": "The projector eigenvalue condition uses this actual L, and its spectral phases are exp(i*t*theta). The same ordinary Laplacian therefore determines both the spectral bound and the time evolution for the selected pair.",
+      "definitions": "The pinned LapMatrix.lean defines lapMatrix as degMatrix minus adjMatrix, with the natural vertex degree cast onto the diagonal. The resulting real symmetric combinatorial Laplacian is exactly L in the source definition on p. 2.",
+      "dependencies": "The local lapMatrix definition and isSymm_lapMatrix theorem were read statically. The real symmetric spectral theorem justifies existence of the canonical resolution, while graph connectivity identifies the constant zero mode used in the zero-time check.",
+      "hypotheses": "The graph is finite and simple, so all degrees and matrix entries are the ordinary unweighted ones. There is no normalized-Laplacian scaling, free Hamiltonian, adjacency substitution or independently chosen diagonal potential.",
+      "nonvacuity": "An arbitrary diagonal matrix would often give a zero off-diagonal bound and trivial equality, but it cannot replace the graph Laplacian here. Its connected zero mode forces a strictly positive contribution to every pair's true spectral bound.",
+      "quantifiers": "For every chosen finite tree the single matrix used throughout the resolution and amplitude is G.lapMatrix over the real numbers. The target does not permit the witness to choose another generator independently of the graph.",
+      "scope_and_credit": "The source distinguishes Laplacian and adjacency peak transfer. This proposal chooses only the Laplacian cutoff question in Section 5. Results for normalized Laplacians or adjacency dynamics require separate comparisons and are not silently imported.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues retain their full multiplicity inside a single projector. For L=diag(0,1,1), the label-one projector must contain both last coordinate directions; keeping one direction and relabeling the other is impossible. Matrices P outside S are irrelevant to every sum and cannot add phases or alter the bound.",
+      "clause": "projectors",
+      "conclusion": "For any nonzero eigenvector x of eigenvalue lambda, orthogonality and the decomposition give P_phi L=phi*P_phi and hence (phi-lambda)*P_phi x=0. Completeness forces lambda in S and x=P_lambda x. Thus P_lambda projects onto the full eigenspace and S is exactly the distinct spectrum.",
+      "definitions": "A real symmetric idempotent is the orthogonal projector onto its range. Its nonzero range and eigen-relation make its label a genuine eigenvalue. Summing LP_theta gives L=sum_theta theta*P_theta, so the chosen family really decomposes the entire matrix.",
+      "dependencies": "The equivalence uses finite-dimensional real symmetric spectral theory, elementary orthogonal-idempotent algebra and the literal sum-to-identity condition. The full-eigenspace conclusion was derived from these conditions; it is not inferred merely from a citation or from the submitter's intended meaning.",
+      "hypotheses": "Completeness is enforced by sum P_theta=I, not assumed from the name resolution. Because S is a Finset of real numbers, a repeated eigenvalue cannot appear under duplicate labels; assigning a nonzero part of the same eigenspace to a different real label violates the eigen-relation.",
+      "nonvacuity": "With a genuine distinct pair n>=2, sum P=I prevents an empty S or all-zero projectors. Conversely the ordinary real symmetric spectral resolution satisfies every displayed condition, so the encoding neither permits missing eigenspaces nor excludes a valid source example.",
+      "quantifiers": "S is one finite set of real labels and P assigns a real n-by-n matrix to each label. Every used label has a nonzero symmetric idempotent, all used distinct labels are orthogonal, their sum is identity, and LP_theta=theta*P_theta.",
+      "scope_and_credit": "The original p. 2 bounding matrix sums the canonical projectors over distinct eigenvalues. The explicit encoding preserves that definition even when eigenvalues repeat. It does not replace full spectral projectors by an arbitrary eigenbasis decomposition, which could change the entrywise absolute bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t=0 the amplitude is the off-diagonal identity entry, hence zero because u!=v. For a connected n-vertex graph, the zero projector is J/n and contributes 1/n>0 to the bound, so t=0 cannot satisfy equality. Thus the unguarded real-time existential does not create a trivial zero-time witness.",
+      "clause": "time",
+      "conclusion": "The chosen time must attain the exact spectral bound simultaneously for the selected pair's complete finite phase sum. Separate times for separate eigenvalues, a sequence of approximating times, or an unattained supremum do not satisfy the existential equality.",
+      "definitions": "Complex.I*(t : Complex)*(theta : Complex) is exactly the positive imaginary exponent i*t*theta printed in exp(itL). Real eigenvalues and real projector entries imply that replacing t by -t conjugates the complete entry amplitude and preserves its norm.",
+      "dependencies": "The sign check uses the visually read p. 2 source, complex conjugation of exp(i*t*theta) for real t and theta, completeness of the projectors and the connected Laplacian's constant zero eigenspace. No numerical time search or compiled dynamics calculation was performed.",
+      "hypotheses": "The target imposes no common time bound, integrality, rationality or fixed phase period. A negative witness time can be replaced by its absolute value, so quantifying all real times introduces no extra source examples compared with positive physical times.",
+      "nonvacuity": "On the two-vertex tree the off-diagonal spectral entries are 1/2 at eigenvalue zero and -1/2 at eigenvalue two. At t=pi/2 the exponential at eigenvalue two is -1, giving amplitude one and bound one; real-time attainment is therefore a substantive achievable condition.",
+      "quantifiers": "After each finite graph and pair have been selected, treePeakAtPair existentially chooses one real time t along with the uniquely determined spectral family. The same t is used in every eigenvalue phase for that pair.",
+      "scope_and_credit": "The source definition asks for some time and prints the same positive exponential sign. This clause retains exact continuous-time peak transfer; it does not add pretty-good transfer, stochastic diffusion or perfect-state-transfer assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a connected distinct pair the constant zero mode makes the right side positive, so equality cannot be zero equals zero. Zero entries from other eigenspaces contribute zero legitimately, while repeated eigenspaces contribute their one full projector entry rather than the absolute values of separately chosen eigenvectors.",
+      "clause": "attainment",
+      "conclusion": "Equality demands actual saturation of the entrywise spectral triangle bound. The target retains peak transfer when the bound is below one and does not strengthen it to perfect transfer or weaken it to a limit of amplitudes approaching the bound.",
+      "definitions": "The left side is the complex norm of sum exp(i*t*theta)*P_theta(u,v), exactly the corresponding entry of exp(i*t*L). The right side is the sum of absolute real entries |P_theta(u,v)|, exactly the source's entrywise bounding matrix B_L(u,v).",
+      "dependencies": "The finite spectral decomposition gives exp(i*t*L)=sum exp(i*t*theta)P_theta, and the complex triangle inequality yields the bound. The full-projector and real-entry properties audited in the preceding clauses make this formula canonical rather than a freely optimized decomposition.",
+      "hypotheses": "The previously audited resolution guarantees the spectral exponential formula and gives unit-modulus phases. The source triangle inequality therefore bounds the left side by the right side for every real t, without any need for strong cospectrality or a bound equal to one.",
+      "nonvacuity": "The two-vertex hand calculation gives exact equality with value one at pi/2, whereas most choices of time fail. A family whose amplitudes decay with distance is still allowed provided each attained amplitude equals its own spectral bound, as required by this selected question.",
+      "quantifiers": "The final equality is one equality for the actual vertices u and v, summing over every distinct eigenvalue in the complete resolution at the single chosen real time. No maximization over a different pair or only a chosen spectral support is substituted.",
+      "scope_and_credit": "This is precisely the peak-transfer definition used by Osborne and Houck, following Coutinho, Guo and Schmeits. The adjacent Section 5 question about amplitudes bounded away from zero is outside the assigned target and is not an omitted extra requirement here.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "88ca80d2d49e0b196d64eb1a11aaf4fb02af23e8d9ee6acaeb7c6ae37f328f6d",
+  "repository": "lean4human/L4H-20261228-013252-E02F-UnboundedDistancesForLaplacianPeakStateTransferInTrees",
+  "reviewer_operation": "site-review-mKc30-2k0EEgFBDhbhGmWlFUBLC2ICCRAlNooCVkeik",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses jointly preserve the full selected question: arbitrarily large pair distance in finite simple unweighted connected acyclic graphs, using the ordinary degree-minus-adjacency Laplacian and its canonical full-eigenspace resolution, with exact attainment at one real time of the entrywise spectral upper bound. The natural cutoff quantifier expresses the source authors' suspected absence of a universal limit; a real cutoff would be equivalent after rounding upward. The explicit projector conditions were checked in both directions, including repeated eigenvalues, no omitted spectral values and values outside the finite set. Zero time, negative time, empty and singleton vertex types, disconnected distance conventions and non-unit peak amplitude were checked. No neighboring Section 5 question, proof of unboundedness or global later-literature conclusion is asserted.",
+  "source_digest": "f78ae4a7c18ba729ed14a5ed0fe501975f660186dda25e1084660a28b26caa3d",
+  "target_id": "proposition"
+}
