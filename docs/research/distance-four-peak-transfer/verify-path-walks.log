@@ -1,0 +1,4 @@
+balanced control n=9300 path=17,27,21,1
+walks: 0 0 0 -1 -66 -2971 -113976
+distance-four control n=11 path=2,4,3,2,2
+walks: 0 0 0 0 1 13 112 805

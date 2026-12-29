@@ -1,0 +1,3 @@
+'PeakPathMoments.relative_square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeakPathMoments.relative_cube_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeakPathMoments.order_ge_1200_of_five_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
