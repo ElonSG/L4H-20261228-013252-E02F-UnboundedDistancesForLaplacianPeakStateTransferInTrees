@@ -1,0 +1,4 @@
+order = 1200, distance = 4, bipartition = (82, 1118)
+Wiener index from all unordered pairs = 1613944
+moments from direct Laplacian multiplication: [0, 0, 0, 0, 1, 23, 341, 4195]
+moments from the hypothetical reduced resolvent: [0, 0, 0, 0, 1, 23, 341, 4195]

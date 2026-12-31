@@ -1,0 +1,7 @@
+'WienerSupport.pow_dvd_with_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerSupport.odd_with_one_even' depends on axioms: [propext, Quot.sound]
+'WienerSupport.near_minimal_even_poles' depends on axioms: [propext, Quot.sound]
+'WienerSupport.even_bipartition' depends on axioms: [propext, Quot.sound]
+'WienerSupport.poles_at_order_1200' depends on axioms: [propext, Quot.sound]
+'WienerSupport.wiener_mod_eight_at_order_1200' depends on axioms: [propext, Quot.sound]
+'WienerSupport.example_checks' does not depend on any axioms
